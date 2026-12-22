@@ -22,6 +22,8 @@ import * as summary from '../controllers/summaryController.js';
 import * as gst from '../controllers/gstController.js';
 import * as labelMaker from '../controllers/labelController.js';
 import * as cal from '../controllers/calendarController.js';
+import * as stock from '../controllers/stockController.js';
+import * as labelOrders from '../controllers/labelOrderController.js';
 
 const r = Router();
 
@@ -68,6 +70,18 @@ r.get('/search', searchC.search);
 r.get('/activity', activity.listActivity);
 r.post('/summary/send', summary.sendNow);
 
+r.post('/stock/labels/preview', labelOrders.preview);
+r.post('/stock/labels/apply', labelOrders.apply);
+r.delete('/stock/labels', labelOrders.remove);
+r.get('/stock', stock.listStock);
+r.post('/stock/setup', stock.setupDefaults);
+r.post('/stock/products', stock.createProduct);
+r.patch('/stock/products/:id', stock.updateProduct);
+r.delete('/stock/products/:id', stock.deleteProduct);
+r.post('/stock/receive', stock.receive);
+r.post('/stock/products/:id/adjust', stock.adjust);
+r.get('/stock/products/:id/history', stock.history);
+r.delete('/stock/moves/:id', stock.deleteMove);
 r.get('/calendar', cal.getCalendar);
 r.get('/holidays', cal.listHolidays);
 r.post('/holidays', cal.addHoliday);

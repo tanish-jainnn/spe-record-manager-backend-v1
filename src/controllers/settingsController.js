@@ -4,7 +4,7 @@ import { cleanStr } from '../utils/validate.js';
 import { env } from '../config/env.js';
 import { logActivity } from '../services/activity.js';
 
-const PL = ['amazon', 'flipkart', 'meesho', 'snapdeal'];
+const PL = ['amazon', 'flipkart', 'meesho', 'snapdeal', 'kiranaclub'];
 const num = (v, label, min, max) => {
   const n = Number(v);
   if (v === '' || v === null || !Number.isFinite(n) || n < min || n > max) throw new AppError(`${label} must be a number between ${min} and ${max}.`);
@@ -33,6 +33,7 @@ export const saveSettings = asyncHandler(async (req, res) => {
     if (b.profitPerOrder?.[p] !== undefined) data[`profitPerOrder.${p}`] = num(b.profitPerOrder[p], `${p} profit per order`, -100000, 100000);
     if (b.lossPerReturn?.[p] !== undefined) data[`lossPerReturn.${p}`] = num(b.lossPerReturn[p], `${p} loss per return`, 0, 100000);
   }
+  if (b.stockAlertEmail !== undefined) data.stockAlertEmail = Boolean(b.stockAlertEmail);
   if (b.weeklyOff !== undefined) {
     if (!Array.isArray(b.weeklyOff)) throw new AppError('Weekly off must be a list of days.');
     data.weeklyOff = [...new Set(b.weeklyOff.map(Number))].filter((d) => Number.isInteger(d) && d >= 0 && d <= 6).sort();

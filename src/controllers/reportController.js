@@ -38,7 +38,7 @@ export const monthSummary = asyncHandler(async (req, res) => {
   const totals = totalsOf(records);
   let best = null;
   for (const r of records) {
-    const o = r.amazonOrders + r.flipkartOrders + r.meeshoOrders + r.snapdealOrders;
+    const o = ['amazon', 'flipkart', 'meesho', 'snapdeal', 'kiranaclub'].reduce((n, p) => n + (r[`${p}Orders`] ?? 0), 0);
     if (!best || o > best.orders) best = { date: toDateStr(r.date), orders: o };
   }
   const cal = await monthCalendar(month, todayStr());

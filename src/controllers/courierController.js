@@ -5,7 +5,7 @@ import { parseDate, parseRange, toDateStr } from '../utils/dates.js';
 import { cleanStr, toCount } from '../utils/validate.js';
 import { logActivity } from '../services/activity.js';
 
-const PLATFORMS = ['amazon', 'flipkart', 'meesho', 'snapdeal', 'other'];
+const PLATFORMS = ['amazon', 'flipkart', 'meesho', 'snapdeal', 'kiranaclub', 'other'];
 
 export const listEntries = asyncHandler(async (req, res) => {
   const { from, to } = parseRange(req.query);
@@ -47,9 +47,10 @@ export async function courierRows(from, to) {
       flipkart: { $sum: { $cond: [{ $eq: ['$platform', 'flipkart'] }, '$count', 0] } },
       meesho: { $sum: { $cond: [{ $eq: ['$platform', 'meesho'] }, '$count', 0] } },
       snapdeal: { $sum: { $cond: [{ $eq: ['$platform', 'snapdeal'] }, '$count', 0] } },
+      kiranaclub: { $sum: { $cond: [{ $eq: ['$platform', 'kiranaclub'] }, '$count', 0] } },
       other: { $sum: { $cond: [{ $eq: ['$platform', 'other'] }, '$count', 0] } },
     } },
-    { $project: { _id: 0, courier: 1, returns: 1, rto: 1, total: { $add: ['$returns', '$rto'] }, amazon: 1, flipkart: 1, meesho: 1, snapdeal: 1, other: 1 } },
+    { $project: { _id: 0, courier: 1, returns: 1, rto: 1, total: { $add: ['$returns', '$rto'] }, amazon: 1, flipkart: 1, meesho: 1, snapdeal: 1, kiranaclub: 1, other: 1 } },
     { $sort: { total: -1, courier: 1 } },
   ]);
   return rows;

@@ -1,8 +1,8 @@
 import DailyBusiness from '../models/DailyBusiness.js';
 import Purchase from '../models/Purchase.js';
 
-const PLATFORMS = ['amazon', 'flipkart', 'meesho', 'snapdeal'];
-const zero = () => ({ amazon: 0, flipkart: 0, meesho: 0, snapdeal: 0 });
+const PLATFORMS = ['amazon', 'flipkart', 'meesho', 'snapdeal', 'kiranaclub'];
+const zero = () => Object.fromEntries(PLATFORMS.map((p) => [p, 0]));
 
 export const emptyTotals = () => ({ ...zero(), totalOrders: 0, returns: 0, rto: 0, days: 0, returnsBy: zero(), rtoBy: zero() });
 

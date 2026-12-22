@@ -66,7 +66,7 @@ const money = (v, label) => {
   return Math.round(n * 100) / 100;
 };
 
-const PL = ['amazon', 'flipkart', 'meesho', 'snapdeal'];
+const PL = ['amazon', 'flipkart', 'meesho', 'snapdeal', 'kiranaclub'];
 export function parseDailyRows(rows) {
   const valid = new Map(); const errors = [];
   for (const { n, o } of rows) {
@@ -76,7 +76,7 @@ export function parseDailyRows(rows) {
       const data = {};
       let split = false; let r = 0; let t = 0;
       for (const p of PL) {
-        const L = p[0].toUpperCase() + p.slice(1);
+        const L = p === 'kiranaclub' ? 'Kirana Club' : p[0].toUpperCase() + p.slice(1);
         data[`${p}Orders`] = count(pick(o, [p, `${p}orders`]), `${L} orders`);
         const rv = pick(o, [`${p}returns`, `${p}return`]); const rt = pick(o, [`${p}rto`]);
         if (!blank(rv) || !blank(rt)) split = true;

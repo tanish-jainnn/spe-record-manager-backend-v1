@@ -28,12 +28,12 @@ async function send(res, req, name, headers, rows) {
   res.send(Buffer.from(await wb.xlsx.writeBuffer()));
 }
 
-const P = ['amazon', 'flipkart', 'meesho', 'snapdeal'];
+const P = ['amazon', 'flipkart', 'meesho', 'snapdeal', 'kiranaclub'];
 const dailyRow = (r) => [
   toDateStr(r.date), ...P.map((p) => r[`${p}Orders`] ?? 0), P.reduce((n, p) => n + (r[`${p}Orders`] ?? 0), 0),
   ...P.map((p) => r[`${p}Returns`] ?? 0), r.returnsReceived ?? 0, ...P.map((p) => r[`${p}Rto`] ?? 0), r.rtoReceived ?? 0,
 ];
-const DAILY_HEAD = ['Date', 'Amazon Orders', 'Flipkart Orders', 'Meesho Orders', 'Snapdeal Orders', 'Total Orders', 'Amazon Returns', 'Flipkart Returns', 'Meesho Returns', 'Snapdeal Returns', 'Total Returns', 'Amazon RTO', 'Flipkart RTO', 'Meesho RTO', 'Snapdeal RTO', 'Total RTO'];
+const DAILY_HEAD = ['Date', 'Amazon Orders', 'Flipkart Orders', 'Meesho Orders', 'Snapdeal Orders', 'Kirana Club Orders', 'Total Orders', 'Amazon Returns', 'Flipkart Returns', 'Meesho Returns', 'Snapdeal Returns', 'Kirana Club Returns', 'Total Returns', 'Amazon RTO', 'Flipkart RTO', 'Meesho RTO', 'Snapdeal RTO', 'Kirana Club RTO', 'Total RTO'];
 
 export const exportDaily = asyncHandler(async (req, res) => {
   const { from, to } = parseRange(req.query);
@@ -45,10 +45,10 @@ export const exportReport = asyncHandler(async (req, res) => {
   const { from, to } = parseRange(req.query);
   const group = ['day', 'week', 'month'].includes(req.query.group) ? req.query.group : 'month';
   const records = await fetchRecords(from, to);
-  const rows = groupRecords(records, group).map((r) => [r.period, r.amazon, r.flipkart, r.meesho, r.snapdeal, r.totalOrders, r.returns, r.rto]);
+  const rows = groupRecords(records, group).map((r) => [r.period, r.amazon, r.flipkart, r.meesho, r.snapdeal, r.kiranaclub, r.totalOrders, r.returns, r.rto]);
   const t = totalsOf(records);
-  rows.push(['TOTAL', t.amazon, t.flipkart, t.meesho, t.snapdeal, t.totalOrders, t.returns, t.rto]);
-  await send(res, req, `report-${group}_${toDateStr(from)}_to_${toDateStr(to)}`, ['Period', 'Amazon', 'Flipkart', 'Meesho', 'Snapdeal', 'Total Orders', 'Returns', 'RTO'], rows);
+  rows.push(['TOTAL', t.amazon, t.flipkart, t.meesho, t.snapdeal, t.kiranaclub, t.totalOrders, t.returns, t.rto]);
+  await send(res, req, `report-${group}_${toDateStr(from)}_to_${toDateStr(to)}`, ['Period', 'Amazon', 'Flipkart', 'Meesho', 'Snapdeal', 'Kirana Club', 'Total Orders', 'Returns', 'RTO'], rows);
 });
 
 export const exportPurchases = asyncHandler(async (req, res) => {
@@ -65,8 +65,8 @@ export const exportCouriers = asyncHandler(async (req, res) => {
   const { from, to } = parseRange(req.query);
   const rows = await courierRows(from, to);
   const all = rows.reduce((n, r) => n + r.total, 0);
-  await send(res, req, `courier-report_${toDateStr(from)}_to_${toDateStr(to)}`, ['Courier', 'Returns', 'RTO', 'Total', 'Share %', 'Amazon', 'Flipkart', 'Meesho', 'Snapdeal', 'Other'],
-    rows.map((r) => [r.courier, r.returns, r.rto, r.total, all ? Math.round((r.total / all) * 1000) / 10 : 0, r.amazon, r.flipkart, r.meesho, r.snapdeal, r.other]));
+  await send(res, req, `courier-report_${toDateStr(from)}_to_${toDateStr(to)}`, ['Courier', 'Returns', 'RTO', 'Total', 'Share %', 'Amazon', 'Flipkart', 'Meesho', 'Snapdeal', 'Kirana Club', 'Other'],
+    rows.map((r) => [r.courier, r.returns, r.rto, r.total, all ? Math.round((r.total / all) * 1000) / 10 : 0, r.amazon, r.flipkart, r.meesho, r.snapdeal, r.kiranaclub, r.other]));
 });
 
 /** Full JSON backup of every collection (no password data). */

@@ -43,7 +43,7 @@ export const importPurchases = asyncHandler(async (req, res) => {
 });
 
 const TEMPLATES = {
-  daily: { name: 'daily-business-template', head: ['Date', 'Amazon Orders', 'Flipkart Orders', 'Meesho Orders', 'Snapdeal Orders', 'Amazon Returns', 'Flipkart Returns', 'Meesho Returns', 'Snapdeal Returns', 'Amazon RTO', 'Flipkart RTO', 'Meesho RTO', 'Snapdeal RTO'], row: ['2025-01-31', 12, 8, 20, 3, 1, 0, 2, 0, 0, 1, 1, 0] },
+  daily: { name: 'daily-business-template', head: ['Date', 'Amazon Orders', 'Flipkart Orders', 'Meesho Orders', 'Snapdeal Orders', 'Kirana Club Orders', 'Amazon Returns', 'Flipkart Returns', 'Meesho Returns', 'Snapdeal Returns', 'Kirana Club Returns', 'Amazon RTO', 'Flipkart RTO', 'Meesho RTO', 'Snapdeal RTO', 'Kirana Club RTO'], row: ['2025-01-31', 12, 8, 20, 3, 5, 1, 0, 2, 0, 0, 0, 1, 1, 0, 0] },
   purchases: { name: 'purchases-template', head: ['Date', 'Supplier', 'Bill Number', 'Bill Type', 'Taxable Amount', 'GST Amount', 'Total Amount', 'Status', 'Notes'], row: ['2025-01-31', 'Sample Supplier', 'INV-101', 'GST', 1000, 180, 1180, 'Received', 'Optional note'] },
 };
 export const template = asyncHandler(async (req, res) => {
